@@ -132,7 +132,7 @@ footer .scene{width:100%;margin:0 0 -1px;height:clamp(130px,18vw,200px)}footer{b
 <section id="split" class="warn" style="padding:18px;margin-top:14px" hidden></section>
 <section id="rem" class="warn" style="padding:18px;margin-top:14px" hidden><h3>期限のお知らせを受け取る</h3><p>やることを、スマホのカレンダーにまとめて入れます。7日前、3日前、前日の朝9時に通知します。</p><button class="main" id="ics" type="button">カレンダーに入れる</button><p class="note" id="icsmsg" role="status" style="margin:8px 0 0">このページから直接通知を送ることはできないため、カレンダーの通知を使います。日付が変わったときは、入れ直してください。</p></section>
 <div class="bar" role="group" aria-label="だれの手続きを見るか"><button type="button" id="f-all" data-f="all">全部</button><button type="button" class="mama" id="f-mama" data-f="mama"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#p-mama"/></svg>ママ</button><button type="button" class="papa" id="f-papa" data-f="papa"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#p-papa"/></svg>パパ</button><button type="button" id="f-any" data-f="any">まだ決めていない</button></div><p class="note" id="anyn" role="status" style="margin:0"></p>
-<p class="hint">済んだら、左の✓を押してください。下の「済んだもの」に移ります。もう一度押すと戻ります。</p><div class="list todo" id="list"></div>
+<p class="hint">済んだら、左の✓を押してください。下の「済んだもの」に移ります。もう一度押すと戻ります。</p><div class="list todo" id="list"></div><div class="list todo" id="colist" hidden></div>
 <section id="prefbox" class="warn" style="margin-top:20px;padding:18px"></section></div></main>
 
 </div>
@@ -268,7 +268,6 @@ function items(s0){const mv=jmove(s0),hm=[s0.pref,s0.city],st=[s0.spref,s0.scity
  const RS=['夫婦共同扶養の取り扱い（令和3年の国の通知）','https://www.city.shinjuku.lg.jp/content/000348159.pdf'];
  const bangou=()=>add('bangou',day(b,14),'soft','both','ママかパパ','赤ちゃんのマイナンバーを確認する','自宅のある市区町村',['窓口に行く人の本人確認書類','住民票の手数料'],'急ぐときは、マイナンバー入りの住民票を窓口で頼みます。'+only(s,{枚方市:'枚方市の案内では、市内に出生届を出せばその日のうちに、ほかの市区町村に出した場合は1週間ほどで取れます。'},'いつから取れるかは市区町村で違い、ほかの市区町村に出生届を出したときは日数がかかります。窓口に聞いてください。')+'急がなければ、個人番号通知書が届くのを待ちます。'+only(s,{世田谷区:'世田谷区の案内では2〜3週間です。'}),['世田谷区の案内（例）','https://www.city.setagaya.lg.jp/01045/21320.html'],{src2:['枚方市の案内（例）','https://faq.hirakata-call.jp/faq/detail.aspx?id=757'],q:'出生 マイナンバー入り 住民票 いつから'});
  if(s.kid==='papa'||s.kid==='mama'){const pa=s.kid==='papa';
-  add('shirase',day(b,3),'soft',s.kid,pa?'パパ':'ママ','勤め先に、赤ちゃんが生まれたことを伝える',`${pa?'パパ':'ママ'}の勤め先（電話やメールで）`,['生年月日','名前（決まっていれば）'],'書類がなくても、先に伝えておきます。勤め先が扶養の届を出す期限は、生まれてから5日以内（'+md(day(b,5))+'まで）とされているためです。「マイナンバーが分かる前に届を出せるか」「何の書類がいるか」を一緒に聞いておくと、二度手間を防げます。',['日本年金機構','https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/20141202.html'],{late:'過ぎていても、勤め先にすぐ連絡してください。'});
   bangou();
   add('fuyou',day(b,21),'soft',s.kid,pa?'パパ':'ママ',`赤ちゃんを${pa?'パパ':'ママ'}の健康保険の扶養に入れる`,`${pa?'パパ':'ママ'}の勤め先（人事や経理など）`,['よく聞かれること：赤ちゃんの名前、性別、誕生日、マイナンバー、住所','会社の用紙（書いて出すように言われた場合）','住民票や戸籍謄本、夫婦の収入が分かるもの（求められた場合）'],`くわしくは、会社が入っている健康保険によって違うので、確認が必要です。情報を伝えるだけで会社が届けを作ってくれる所も、自分で用紙や社内のシステムに書く所もあります。出生届を出し、マイナンバーが分かったら、すぐ会社に渡します。日付は、出生届が期限ぎりぎりでも間に合うように置いた目安です。健康保険によっては、マイナンバーを後から出せる所もあります。急ぐときは会社に聞いてください。${rule}`,['日本年金機構','https://www.nenkin.go.jp/service/kounen/info/jireishokai/henreifuyou.html'],{late:'過ぎていても、勤め先にすぐ相談してください。'});}
  if(s.kid==='none'){bangou();add('kimeru',day(b,5),'soft','both','ママとパパ','どちらの健康保険に入れるか決める','年収が多いほうの勤め先に確認',['両親の今後1年の見込み年収'],rule+'片方が国民健康保険のときも、見込み年収が多いほうが基本です。決まったら、「入力した内容を見る・変える」で子どもの健康保険を選び直すと、必要な届が出ます。',RS);}
@@ -278,18 +277,24 @@ function items(s0){const mv=jmove(s0),hm=[s0.pref,s0.city],st=[s0.spref,s0.scity
  const NE='https://www.nenkin.go.jp/service/kokunen/menjo/',nd2=['マイナンバーか基礎年金番号が分かるもの','母子健康手帳など（省略できる場合あり）'];
  if(s.mama==='self')add('nenkinm',mon(b,1),'soft','mama','ママ','国民年金保険料の産前産後の免除','自宅のある市区町村、年金事務所、電子申請',nd2,'締切日の案内はなく、早めに届け出る制度です。1か月後を目安にしました。原則4か月分（双子などは6か月分）が免除されます。続く9か月の育児の免除は、育てていることを年金機構が確認できれば届け出が要りません。',['日本年金機構',NE+'20180810.html']);
  if(s.papa==='self')add('nenkinp',mon(b,1),'soft','papa','パパ','国民年金保険料の育児の免除','自宅のある市区町村、年金事務所、電子申請',[nd2[0]],'2026年10月に始まった制度です。所得の条件はなく、育て始めた月から1歳の誕生日の前の月まで、最大12か月分が免除されます。締切日の案内はなく、1か月後を目安にしました。',['日本年金機構',NE+'ikujimenjo.html']);
- const IK=['厚生労働省 育児休業等給付','https://www.mhlw.go.jp/content/11600000/001461102.pdf'],KB=['母子健康手帳の「出生届出済証明」のページの写し（休む人の名前が入ったもの）','手帳がなければ、世帯全員と続柄が入った住民票の写し','育休の申出書（会社に出したもの）','給料の証明と申請書は、会社が用意します'],HW=s.pref==='神奈川県'?{src2:['ハローワークの案内','https://jsite.mhlw.go.jp/kanagawa-hellowork/list/hw-kawasaki_00134.html']}:{},FAQ=['厚生労働省 イクメンプロジェクト','https://ikumen-project.mhlw.go.jp/employee/faq/'];
+ const IK=['厚生労働省 育児休業等給付','https://www.mhlw.go.jp/content/11600000/001461102.pdf'],KB=['母子健康手帳の「出生届出済証明」のページの写し（休む人の名前が入ったもの）','手帳がなければ、世帯全員と続柄が入った住民票の写し','育休の申出書（会社に出したもの）'],HW=s.pref==='神奈川県'?{src2:['ハローワークの案内','https://jsite.mhlw.go.jp/kanagawa-hellowork/list/hw-kawasaki_00134.html']}:{},FAQ=['厚生労働省 イクメンプロジェクト','https://ikumen-project.mhlw.go.jp/employee/faq/'];
  const me=s.mama==='emp',pe=s.papa==='emp',ml=me&&c.mleave,pl=pe&&c.pleave;
+ // 会社への連絡は、1人1回にまとめる。会社が出す手続き（co）は、やることと分けて見せる
+ const tell=(w,id)=>{const m=w==='mama',W=m?'ママ':'パパ',k=s.kid===w,ask=[...(k?['赤ちゃんを健康保険の扶養に入れるのに必要なもの']:[]),...(m?['出産手当金の申請書のもらい方']:[]),...((m?ml:pl)?['育休の給付金のために、会社に渡すもの']:[])];
+  add(id,day(b,3),'soft',w,W,`${W}の会社に、赤ちゃんが生まれたことを伝える`,`${W}の会社（電話やメールで）`,['生まれた日','赤ちゃんの名前（決まっていれば）'],`このとき、次のことも一緒に聞いておくと、連絡が1回で済みます。${ask.map(x=>'「'+x+'」').join('')}。${m?'産休中の保険料をなしにする届などは、この連絡をもとに会社が出します。':''}${k?`勤め先が扶養の届を出す期限は、生まれてから5日以内（${md(day(b,5))}まで）とされています。書類やマイナンバーがそろっていなくても、先に伝えておきます。`:''}`,
+   k||!m?['日本年金機構','https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/20141202.html']:['日本年金機構','https://www.nenkin.go.jp/service/kounen/hokenryo/menjo/sankyu-menjo/20140509-02.html'],{late:'まだなら、すぐ連絡してください。'})};
+ if(me)tell('mama',s.kid==='papa'?'shirase2':'shirase');if(pe&&(pl||s.kid==='papa'))tell('papa',me&&s.kid!=='papa'?'shirase2':'shirase');
+ if(ml||pl){const x=out.find(o=>o.id==='shomei');if(x)x.text+='写しは、育休を取る人の会社に渡します。会社が、給付金の申請に使います。'}
  if(ml){
   add('ikukyu',mon(day(b,57),-1),'hard','mama','ママ','産休に続けて育休を取る申し出','ママの勤め先',['勤め先の育児休業申出書'],`産後の休み（産休）は${md(day(b,56))}までです。続けて休むなら、育休は翌日の${md(day(b,57))}から始まります。${md(mon(day(b,57),-1))}までに、会社へ申し出ます（原則、休み始める日の1か月前まで）。`,FAQ,{late:'まだ申し出ていなければ、勤め先にすぐ相談してください。'});
-  add('ikukyufu',eom(day(mon(day(b,57),4),-1)),'hard','mama','ママ（勤め先が提出）','ママの育児休業給付金（1回目の申請）','会社からハローワークへ（希望すれば本人も出せる）',KB,'産休に続けて育休に入った場合に、会社がハローワークへ出す期限です。お金は、申請が認められてからおよそ1週間で、指定した口座に入ります。2回目からの申請日は、ハローワークが通知書で知らせます。',IK,HW);}
- if(me)add('menjom',day(mon(day(b,57),1),-1),'hard','mama','ママ（勤め先が提出）','産休中の健康保険と年金の保険料をなしにする届','会社から年金機構などへ',['会社に産休を申し出ていること','生まれた日'],'会社が届を出す期限は、'+md(day(mon(day(b,57),1),-1))+'です（産休が終わった日の翌日から1か月以内）。予定日と違う日に生まれて産休の期間が変わると、会社が変更の届も出します。免除された期間も、将来の年金では保険料を払った期間として数えます。',['日本年金機構','https://www.nenkin.go.jp/service/kounen/hokenryo/menjo/sankyu-menjo/20140509-02.html']);
+  add('ikukyufu',eom(day(mon(day(b,57),4),-1)),'hard','mama','ママの会社','ママの育児休業給付金（1回目の申請）','会社からハローワークへ（希望すれば本人も出せる）',KB,'産休に続けて育休に入った場合に、会社がハローワークへ出す期限です。お金は、申請が認められてからおよそ1週間で、指定した口座に入ります。2回目からの申請日は、ハローワークが通知書で知らせます。',IK,{...HW,co:1});}
+ if(me)add('menjom',day(mon(day(b,57),1),-1),'hard','mama','ママの会社','産休中の健康保険と年金の保険料をなしにする届','会社から年金機構などへ',[],'会社が届を出す期限は、'+md(day(mon(day(b,57),1),-1))+'です（産休が終わった日の翌日から1か月以内）。予定日と違う日に生まれて産休の期間が変わると、会社が変更の届も出します。免除された期間も、将来の年金では保険料を払った期間として数えます。',['日本年金機構','https://www.nenkin.go.jp/service/kounen/hokenryo/menjo/sankyu-menjo/20140509-02.html'],{co:1});
  if(pl){const ps=D(s.pstart),win=day(late,56);
   const AR=['厚生労働省 あらまし','https://www.mhlw.go.jp/content/11909000/000355354.pdf'],ub=s.born==='no',st0=ps||(ub?b:day(win,-27)),RU=`${ymd(day(st0,-14))}までに、会社へ申し出ます（原則、休み始める日の2週間前まで）。勤め先の労使協定で、早ければ${md(mon(st0,-1))}までと決めていることもあります。予定日より早く生まれたときなどは、休み始める日の1週間前までです。2回に分けて休むときも、最初に2回分をまとめて申し出ます。`;
   if(ps&&ps>win)add('pmoushi',mon(ps,-1),'hard','papa','パパ','パパの育休の申し出（原則1か月前まで）','パパの勤め先',['勤め先の申出書'],`${ymd(ps)}から休む場合は、${ymd(mon(ps,-1))}までに、会社へ申し出ます（原則、休み始める日の1か月前まで）。`,FAQ,{late:'過ぎていたら、勤め先にすぐ相談してください。'});
   else{add('pmoushi',day(st0,-14),ps?'hard':'soft','papa','パパ','産後パパ育休の申し出（原則2週間前まで）','パパの勤め先',['勤め先の申出書','休み始める日と終わる日（2回に分けるなら2回分）'],`${ps?ymd(ps)+'から休む場合です。':ub?`出産予定日の${ymd(b)}から休む場合です。`:`続けて4週間休むなら、${ymd(st0)}までに休み始めます。その場合の、いちばん遅い期限です。もっと早く休むなら、期限も早まります。`}${RU}${ps?'':'「入力した内容を見る・変える」の育休で、パパが休み始める日を入れると、その日に合わせます。'}`,AR,{late:'過ぎていても、勤め先にすぐ相談してください。申し出が遅れると、勤め先が休み始める日を、申し出の翌日から2週間後までの間で決められます。'})}
   add('papa',win,'hard','papa','パパ','産後パパ育休は、この日までに休み終える','パパの勤め先',['申し出が済んでいること'],'この日は、休める期間の最後の日です。申し出の期限ではありません。'+(ps&&ps>win?'':md(st0)+'から休むなら、申し出は'+md(day(st0,-14))+'までです（原則、2週間前まで）。')+'休める長さは、合わせて4週間（28日）までで、2回に分けられます。この後も、子どもが1歳になるまでの育休を、別に2回まで取れます。',['厚生労働省 両立支援のひろば','https://ryouritsu.mhlw.go.jp/qa02_20.html']);
-  add('papakyufu',eom(day(mon(win,2),-1)),'hard','papa','パパ（勤め先が提出）','産後パパ育休の給付金','会社からハローワークへ（希望すれば本人も出せる）',KB,'会社がハローワークへ出す期限です。生まれてから8週間が過ぎてから申請する場合の日付なので、休みが合計28日になったときや、2回目の休みを終えたときは、期限がもっと早くなります。条件に合う人への上乗せ（出生後休業支援給付金）も、原則として同じ申請で済みます。',IK,HW);}
+  add('papakyufu',eom(day(mon(win,2),-1)),'hard','papa','パパの会社','産後パパ育休の給付金','会社からハローワークへ（希望すれば本人も出せる）',KB,'会社がハローワークへ出す期限です。生まれてから8週間が過ぎてから申請する場合の日付なので、休みが合計28日になったときや、2回目の休みを終えたときは、期限がもっと早くなります。条件に合う人への上乗せ（出生後休業支援給付金）も、原則として同じ申請で済みます。',IK,{...HW,co:1});}
  if(ml||pl){const w=ml&&pl?'both':ml?'mama':'papa',by=ml&&pl?'ママかパパ':ml?'ママ':'パパ',ENC=['厚生労働省 給付金を延ばす手続き','https://www.mhlw.go.jp/content/001269748.pdf'];
   add('hoiku',mon(b,6),'soft',w,by,'保育所の申し込み時期を調べる','自宅のある市区町村の保育の窓口',['申し込みの締切日','入所できる月','必要な書類の一覧'],`保育所に入れなくて育休の給付金を1歳より後も受けるには、1歳の誕生日の前日の${ymd(day(mon(b,12),-1))}までに、市区町村へ申し込んでいることが必要です。入所を希望する日も、原則として1歳の誕生日までの日にします。締め切りは入所の数か月前のこともあるため、生後6か月を調べ始める目安にしました。`,ENC,{q:'保育所 入所申込 締切'});
   add('encho',day(mon(b,12),-14),'hard',w,by,'育休を1歳より後に延ばす申し出','勤め先',['勤め先の申出書','延長する理由の申告書（育児休業給付金支給対象期間延長事由認定申告書）','保育所の申込書の写し（出したものの全ページ）','保育所に入れないという市区町村の通知'],'保育所に入れないなどの事情があるときだけ、1歳6か月まで延ばせます。1歳の誕生日から続けて休むなら、'+ymd(day(mon(b,12),-14))+'までに会社へ申し出ます（原則、2週間前まで）。申込書の写しと市区町村の通知は、給付金を延ばすために使います。通知が後から届くときは、いつまでに出せばよいか会社に聞いてください。保育所に入る気がないのに申し込んだと見られると、給付金は延びません。',ENC,{src2:['厚生労働省 育休のあらまし','https://www.mhlw.go.jp/content/11909000/000355354.pdf'],late:'勤め先にすぐ相談してください。'});}
@@ -342,14 +347,14 @@ if(typeof module!=='undefined')module.exports={items,away,P,Q,iso,D,medical};
 if(typeof document!=='undefined'&&$('wiz')){
 const CK=['mleave','pleave','twins','small'],SEL={born:['yes','no'],order:['1','2','3'],kid:['papa','mama','kokuho','none'],mama:['emp','dep','self'],papa:['emp','self','none'],sato:['no','birth','after'],splace:['same','in','out'],sfile:['home','sato','unk'],sback:['m1','m2','m3','unk'],jumin:['no','mama','both'],techo:['send','keep'],njm:['over','job','first'],njp:['over','job','first'],gpm:['ok','ui','long','unk'],gpp:['ok','ui','long','unk'],rsm:['have','no','unk'],rsp:['have','no','unk']},KEY='shinsei-calendar-1';let filt='all';
 // S=決まった答え ch=いま答えている途中の答え at=表示中の質問 edit=1問だけの変更
-let O={},st=0,S={},M={},ch={},at='',edit=false,view=null,shared=null,armed=0,cur=[];
+let O={},st=0,S={},M={},ch={},at='',edit=false,view=null,shared=null,armed=0,cur=[],cos=[];
 const plain=o=>o&&typeof o==='object'?o:{};
 const clean=o=>{o=plain(o);const r={},c={};for(const k in SEL)if(SEL[k].includes(o[k]))r[k]=o[k];
  if(D(o.birth)){r.birth=o.birth;if(!r.born)r.born='yes'}for(const k of['due','pstart'])if(o[k]===''||D(o[k]))r[k]=o[k];
  if(P.some(x=>x[0]===o.pref))r.pref=o.pref;if(P.some(x=>x[0]===o.spref)){r.spref=o.spref;r.scity=String(o.scity||'').slice(0,20)}r.city=String(o.city||'').slice(0,20);CK.forEach(k=>{if(typeof plain(o.c)[k]==='boolean')c[k]=o.c[k]});r.c=c;return r};
 const NJ={over:'1年以上たっている',job:'1年未満で、前にも働いていた',first:'1年未満で、前の勤め先はない'},GP={ok:'1年以内に入社し、失業給付の手続きはしていない',ui:'失業給付の手続きをした',long:'1年より長く空いた',unk:'分からない'},RS={have:'手元にある',no:'もらっていない',unk:'分からない'};
-const LH={jumin:{no:'多くの人はこちら。短い里帰りなら、移さないのがふつうです'},sato:{birth:'里帰り先の病院で産む、または産んだ',after:'産むのは自宅の近くで、退院後に実家などへ行く'},splace:{same:'手続きは、里帰りしない場合と同じです'},sfile:{home:'自宅側のパパや家族が持って行く。その後が早く進む',sato:'里帰り先のママや家族が持って行く。住民票に載るまで1〜2週間ほどかかることがある',unk:'違いを見ながら決められるように表示します'},techo:{send:'出生届と一緒に送り、その日に証明をもらう',keep:'健診などで手元に置き、証明は後でもらう'},sback:{m1:'1か月児健診は自宅の近くで受ける',m2:'1か月児健診は里帰り先で受ける',m3:'予防接種も里帰り先で始める'}};
-const LB={njm:NJ,njp:NJ,gpm:GP,gpp:GP,rsm:RS,rsp:RS,jumin:{no:'移さない',mama:'ママだけ移す',both:'ママと赤ちゃんを移す'},sato:{no:'里帰りしない',birth:'里帰り先で出産',after:'出産後に里帰り'},splace:{same:'同じ市区町村の中',in:'同じ都道府県の、別の市区町村',out:'別の都道府県'},sfile:{home:'自宅のある市区町村',sato:'里帰り先の市区町村',unk:'まだ決めていない'},techo:{send:'自宅側に渡す',keep:'里帰り先のママが持っておく'},sback:{m1:'生後1か月になる前',m2:'生後1か月から2か月の間',m3:'生後2か月より後',unk:'まだ決めていない'},born:{yes:'もう生まれた',no:'これから生まれる'},order:{1:'1人目',2:'2人目',3:'3人目以降'},mama:{emp:'会社員や公務員',dep:'パパの扶養に入っている',self:'自営業など（国民年金第1号）'},papa:{emp:'会社員や公務員',self:'自営業など（国民年金第1号）',none:'いない、または手続きしない'},kid:{papa:'パパの勤め先の健康保険',mama:'ママの勤め先の健康保険',kokuho:'国民健康保険',none:'まだ決めていない'}};
+const LH={jumin:{no:'多くの人はこちら。短い里帰りなら、移さないのがふつうです',both:'ママと赤ちゃんの住民票を、里帰り先に置く'},sato:{birth:'里帰り先の病院で産む、または産んだ',after:'産むのは自宅の近くで、退院後に実家などへ行く'},splace:{same:'手続きは、里帰りしない場合と同じです'},sfile:{home:'自宅側のパパや家族が持って行く。その後が早く進む',sato:'里帰り先のママや家族が持って行く。住民票に載るまで1〜2週間ほどかかることがある',unk:'違いを見ながら決められるように表示します'},techo:{send:'出生届と一緒に送り、その日に証明をもらう',keep:'健診などで手元に置き、証明は後でもらう'},sback:{m1:'1か月児健診は自宅の近くで受ける',m2:'1か月児健診は里帰り先で受ける',m3:'予防接種も里帰り先で始める'}};
+const LB={njm:NJ,njp:NJ,gpm:GP,gpp:GP,rsm:RS,rsp:RS,jumin:{no:'移さない',mama:'移す',both:'移す'},sato:{no:'里帰りしない',birth:'里帰り先で出産',after:'出産後に里帰り'},splace:{same:'同じ市区町村の中',in:'同じ都道府県の、別の市区町村',out:'別の都道府県'},sfile:{home:'自宅のある市区町村',sato:'里帰り先の市区町村',unk:'まだ決めていない'},techo:{send:'自宅側に渡す',keep:'里帰り先のママが持っておく'},sback:{m1:'生後1か月になる前',m2:'生後1か月から2か月の間',m3:'生後2か月より後',unk:'まだ決めていない'},born:{yes:'もう生まれた',no:'これから生まれる'},order:{1:'1人目',2:'2人目',3:'3人目以降'},mama:{emp:'会社員や公務員',dep:'パパの扶養に入っている',self:'自営業など（国民年金第1号）'},papa:{emp:'会社員や公務員',self:'自営業など（国民年金第1号）',none:'いない、または手続きしない'},kid:{papa:'パパの勤め先の健康保険',mama:'ママの勤め先の健康保険',kokuho:'国民健康保険',none:'まだ決めていない'}};
 const kids=a=>SEL.kid.filter(k=>k==='papa'?a.papa==='emp':k==='mama'?a.mama==='emp':true);
 const CL={mleave:'ママが育休を取る',pleave:'パパが育休を取る',twins:'双子や三つ子',small:'2,000g以下などで、生まれてから入院中'};
 // 質問。前の答えで変わる
@@ -361,7 +366,7 @@ const steps=a=>{const y=a.born==='yes',cs=(...k)=>k.every(x=>typeof plain(a.c)[x
  {k:'sato',t:'pick',l:'里帰り',q:y?'里帰りをしていますか？':'里帰りをする予定ですか？',n:'出す先や必要なものが変わるので、先に聞きます。',ok:!!a.sato},
  ...(a.sato&&a.sato!=='no'?[{k:'spref',c:'scity',t:'place',l:'里帰り先',q:'里帰り先はどこですか？',n:'里帰りする実家などの場所を選びます。',ok:!!a.spref}]:[]),
  {k:'pref',c:'city',t:'place',l:'自宅の場所',q:a.sato&&a.sato!=='no'?'自宅はどこですか？':'どこに住んでいますか？',n:a.sato&&a.sato!=='no'?'里帰り先ではなく、里帰りする前から住んでいる家のほうを選びます。':'住民票のある場所を選びます。児童手当や医療費助成は、ここに申請します。',ok:!!a.pref},
- ...(a.pref&&a.spref&&away(a)?[{k:'jumin',t:'pick',def:'no',l:'里帰り中の住民票',q:'里帰りで、住民票（住所）を移しますか？',n:`もう移した場合も選んでください。${esc(a.scity||'里帰り先')}に転入届を出す、という意味です。申請先と必要なものが変わります。`,ok:!!a.jumin},...(a.sato==='birth'&&a.jumin!=='both'?[{k:'sfile',t:'pick',lb:{home:(a.city||'自宅のある市区町村')+'（自宅側）',sato:(a.scity||'里帰り先の市区町村')+'（里帰り先）',unk:'まだ決めていない'},l:'出生届を出す所',q:'出生届は、どちらに出しますか？',n:'もう出した場合は、出したほうを選びます。',ok:!!a.sfile}]:[]),...(a.sato==='birth'&&a.jumin!=='both'&&a.sfile==='home'?[{k:'techo',t:'pick',l:'母子健康手帳',q:'出生届を出すとき、母子健康手帳はどうしますか？',n:'手帳には、出生届を出した証明をもらうページがあります。育休の給付金の申請などで使います。',ok:!!a.techo}]:[]),{k:'sback',t:'pick',l:'自宅に戻る時期',q:'自宅には、いつごろ戻りますか？',ok:!!a.sback}]:[]),
+ ...(a.pref&&a.spref&&away(a)?[{k:'jumin',t:'pick',o:['no','both'],def:'no',l:'里帰り中の住民票',q:'里帰りで、住民票（住所）を移しますか？',n:`もう移した場合も選んでください。${esc(a.scity||'里帰り先')}に転入届を出す、という意味です。申請先と必要なものが変わります。`,ok:!!a.jumin},...(a.sato==='birth'&&a.jumin!=='both'?[{k:'sfile',t:'pick',lb:{home:(a.city||'自宅のある市区町村')+'（自宅側）',sato:(a.scity||'里帰り先の市区町村')+'（里帰り先）',unk:'まだ決めていない'},l:'出生届を出す所',q:'出生届は、どちらに出しますか？',n:'もう出した場合は、出したほうを選びます。',ok:!!a.sfile}]:[]),...(a.sato==='birth'&&a.jumin!=='both'&&a.sfile==='home'?[{k:'techo',t:'pick',l:'母子健康手帳',q:'出生届を出すとき、母子健康手帳はどうしますか？',n:'手帳には、出生届を出した証明をもらうページがあります。育休の給付金の申請などで使います。',ok:!!a.techo}]:[]),{k:'sback',t:'pick',l:'自宅に戻る時期',q:'自宅には、いつごろ戻りますか？',ok:!!a.sback}]:[]),
  {k:'order',t:'pick',l:'何人目',q:'何人目の子どもですか？',ok:!!a.order},
  {k:'mama',t:'pick',l:'ママの働き方',q:'ママの働き方はどれですか？',n:'産休や育休で休んでいるときは「会社員や公務員」を選びます。退職した人や専業主婦の人は、パパの扶養に入っていれば「パパの扶養」、入っていなければ「国民年金第1号」を選びます。',ok:!!a.mama},
  {k:'papa',t:'pick',l:'パパの働き方',q:'パパの働き方はどれですか？',ok:!!a.papa},
@@ -407,7 +412,8 @@ renraku:['赤ちゃんが生まれたことを、保健センターに知らせ�
 bangou:['赤ちゃんに付く12桁の番号です。健康保険の手続きで使います。','住民票か、届いた通知で番号を確かめます。'],
 kimeru:['赤ちゃんを、パパとママのどちらの健康保険に入れるかを決めます。','今後1年の年収の見込みを比べて、多いほうの勤め先に確かめます。'],
 shirase:['健康保険や育休の手続きを、会社に始めてもらうための連絡です。','電話やメールで、生まれた日と名前を伝えます。'],
-fuyou:['赤ちゃんが病院にかかるときに使う、健康保険に入れる手続きです。','まず、必要なものを会社に聞きます。それを渡すと、会社が届けを出します。'],
+shirase2:['会社が、休みや保険料の手続きを進めるための連絡です。','電話やメールで、生まれた日と名前を伝えます。'],
+fuyou:['赤ちゃんが病院にかかるときに使う、健康保険に入れる手続きです。','まず、必要なものを会社に聞きます（生まれたことを伝えたときに聞いてあれば、それで大丈夫です）。渡すと、会社が届けを出します。'],
 kokuho:['赤ちゃんが病院にかかるときに使う、国民健康保険に入れる手続きです。','市区町村の窓口に届け出ます。'],
 iryou:['子どもの病院代の一部か全部を、市区町村が出してくれる制度です。','市区町村に申請して、医療証（病院で見せるカード）をもらいます。'],
 youiku:['小さく生まれて入院が必要な赤ちゃんの、入院費を助ける制度です。','病院に意見書を頼み、市区町村に申請します。'],
@@ -418,11 +424,11 @@ koyom:['ママが育休と給付金の対象になるかを、先に確かめま
 rishom:['前の会社をやめたことを示す書類です。給付金の条件を数えるときに使います。','前の会社に頼みます。'],rishop:['前の会社をやめたことを示す書類です。給付金の条件を数えるときに使います。','前の会社に頼みます。'],
 nenkinm:['国民年金の人が、産前産後の保険料を払わなくてよくなる制度です。','市区町村の窓口などに届け出ます。'],nenkinp:['国民年金の人が、子育て中の保険料を払わなくてよくなる制度です。','市区町村の窓口などに届け出ます。'],
 ikukyu:['産休が終わった後も、続けて休むための申し込みです。','会社の用紙に、休み始める日と終わる日を書いて出します。'],
-ikukyufu:['育休で給料が出ない間に、雇用保険からお金が出る制度です。','会社に必要な写しを渡します。申請は、ふつう会社がします。'],
-menjom:['産休の間、健康保険と厚生年金の保険料を払わなくてよくする届です。','会社に、生まれた日を伝えます。届を出すのは会社です。'],
+ikukyufu:['育休で給料が出ない間に、雇用保険からお金が出る制度です。','会社に頼まれたものを渡します。'],
+menjom:['産休の間、健康保険と厚生年金の保険料を払わなくてよくする届です。',''],
 pmoushi:['パパが子育てのために休むための申し込みです。','会社の用紙に、休み始める日と終わる日を書いて出します。'],
 papa:['産後パパ育休は、生まれてから8週間のうちに取る休みです。','休みがこの日までに終わるように、日程を決めます。'],
-papakyufu:['産後パパ育休で給料が出ない間に、雇用保険からお金が出る制度です。','会社に必要な写しを渡します。申請は、ふつう会社がします。'],
+papakyufu:['産後パパ育休で給料が出ない間に、雇用保険からお金が出る制度です。','会社に頼まれたものを渡します。'],
 hoiku:['1歳で仕事に戻るときや、育休を延ばすときに関わる準備です。','市区町村のサイトか窓口で、申し込みの締切日を調べます。'],
 encho:['1歳になっても保育所に入れないときなどに、育休を続けるための申し込みです。','会社に、延ばしたいことと理由を伝えます。必要がなければ、何もしなくて大丈夫です。'],
 teate:['産休で給料が出なかった日の分を、健康保険が補うお金です。','申請書に病院と会社の証明をもらい、会社か健康保険に出します。'],
@@ -432,7 +438,7 @@ kojo:['1年間に払った医療費が多かったとき、納めた税金の一
 const gcal=i=>'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(i.name)+'&dates='+iso(i.d).replace(/-/g,'')+'/'+iso(day(i.d,1)).replace(/-/g,'')+'&details='+encodeURIComponent(i.o?[i.o.b,i.o.c].filter(Boolean).join('\n'):'必要なもの：'+i.need.join('、'));
 // 絵。手続きや質問ごとに、部品の名前を選ぶ
 const pic=i=>`<svg viewBox="0 0 48 48" aria-hidden="true"><use href="#${i}"/></svg>`;
-const IC={koukan:'look',modoru:'home',mae:'look',okuru:'mail',todoke:'doc',shomei:'book',jidou:'coin',mynumber:'card',renraku:'mail',bangou:'card',kimeru:'card',shirase:'tel',fuyou:'card',kokuho:'card',iryou:'med',youiku:'med',ken1:'med',yobo:'aid',harai:'coin',koyom:'look',koyop:'look',rishom:'doc',rishop:'doc',nenkinm:'coin',nenkinp:'coin',ikukyu:'moon',pmoushi:'moon',papa:'moon',ikukyufu:'coin',papakyufu:'coin',menjom:'coin',hoiku:'school',encho:'school',teate:'coin',ninpu:'coin',ichiji:'coin',kojo:'coin'},icon=i=>'i-'+(i.o?i.o.k==='due'?'doc':'bag':IC[i.id]||'gift');
+const IC={koukan:'look',modoru:'home',mae:'look',okuru:'mail',todoke:'doc',shomei:'book',jidou:'coin',mynumber:'card',renraku:'mail',bangou:'card',kimeru:'card',shirase:'tel',shirase2:'tel',fuyou:'card',kokuho:'card',iryou:'med',youiku:'med',ken1:'med',yobo:'aid',harai:'coin',koyom:'look',koyop:'look',rishom:'doc',rishop:'doc',nenkinm:'coin',nenkinp:'coin',ikukyu:'moon',pmoushi:'moon',papa:'moon',ikukyufu:'coin',papakyufu:'coin',menjom:'coin',hoiku:'school',encho:'school',teate:'coin',ninpu:'coin',ichiji:'coin',kojo:'coin'},icon=i=>'i-'+(i.o?i.o.k==='due'?'doc':'bag':IC[i.id]||'gift');
 const QP={born:'p-egg',birth:'p-egg2',due:'i-cal',sato:'i-home',spref:'i-pin',pref:'i-home',sfile:'i-doc',techo:'i-book',sback:'i-cal',jumin:'i-doc',order:'p-eggs',mama:'p-mama',papa:'p-papa',kid:'i-card',leave:'i-moon',njm:'p-mama',njp:'p-papa',gpm:'p-mama',gpp:'p-papa',rsm:'i-doc',rsp:'i-doc',extra:'p-eggs'};
 const OP={born:{yes:'p-kid',no:'p-egg'},order:{1:'p-kid',2:'p-eggs',3:'p-eggs'},mama:{emp:'i-bag',dep:'i-home',self:'i-shop'},papa:{emp:'i-bag',self:'i-shop'},sato:{no:'i-home',birth:'i-med',after:'i-pin'},kid:{papa:'p-papa',mama:'p-mama',kokuho:'i-card'}};
 // 1つ済んだら、はなまるを押す。全部済んだら、ひよこが生まれる
@@ -455,6 +461,8 @@ ${ON[i.id]?`<p class="on">${ON[i.id]}<span class="lk"><a target="_blank" rel="no
 // オンラインで出せることがある手続き
 const ON={todoke:'出生届は、スマホから出せる市区町村が増えています。国は2026年度中に全国で使えるようにする予定です。本籍地などの条件があるので、使えるか先に確かめてください。',jidou:'児童手当は、マイナンバーカードがあればオンラインで申請できる市区町村が多くあります。',iryou:'医療費助成も、オンラインで申請できる市区町村があります。',renraku:'出生連絡票を、オンラインで出せる市区町村があります。',kokuho:'国民健康保険の届を、オンラインで出せる市区町村があります。'};
 // 期限の近さで分ける
+// 会社がやってくれること。やることの数、カレンダー、お知らせには入れない
+function colist(){const a=cos.filter(i=>filt==='all'||i.w===filt);$('colist').hidden=!a.length;$('colist').innerHTML=`<h3>会社がやってくれること</h3><p class="note">会社に伝えていれば、あなたが出す届はありません。心配なら「もう出してもらえましたか？」と会社に聞いてください。</p>`+a.map(i=>`<article id="i-${i.id}"><div class="side">${pic(icon(i))}</div><details data-o="${i.id}" ${op.has(i.id)?'open':''}><summary><span><strong>${esc(i.name)}</strong><small>${tag(i)}${esc(i.by)}が出します</small><small>会社の期限 ${ymd(i.d)}</small>${pv(i)}</span></summary><div class="bd"><b>これは何？</b><p>${WH[i.id][0]}</p><b>あなたがすること</b><p>${WH[i.id][1]||'生まれたことを会社に伝えてあれば、ありません。'}</p>${i.need.length?`<b>会社に渡すもの</b><ul>${i.need.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<b>くわしく</b><p>${esc(i.text)}</p><div class="lk">${[i.src,i.src2].filter(Boolean).map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join('')}</div></div></details></article>`).join('')}
 function todo(a){const g=[['期限や目安を過ぎたもの',[]],['7日以内',[]],['30日以内',[]],['その先（まだ急がなくて大丈夫です）',[]],['日付を公式で確認するもの',[]],['済んだもの',[]]];
  for(const i of a){const n=i.d?diff(i.d,now()):0;g[M[i.id]?.done?5:!i.d?4:n<0?0:n<=7?1:n<=30?2:3][1].push(i)}
  return g.filter(x=>x[1].length).map(x=>`<h3 class="gh">${x[0]}<span>${x[1].length}件</span></h3>${x[1].map(card).join('')}`).join('')}
@@ -482,11 +490,11 @@ function month(){view=view||new Date(now().getFullYear(),now().getMonth(),1);con
  $('grid').innerHTML=h;const a=A.filter(i=>i.d>=view&&i.d<mon(view,2));
  $('mlist').innerHTML=a.length?a.map(i=>`<li><b class="ct ${col(i)}">${i.d.getMonth()+1}/${i.d.getDate()}（${W[i.d.getDay()]}）</b><span>${tag(i)}${esc(i.name)}${i.done?' ✓':' '+pv(i)}</span></li>`).join(''):'<li>この月と次の月に、予定はありません。</li>'}
 function omessage(){const a=ol().filter(i=>!i.done&&diff(i.d,now())>=0);return a.length?'お便りの予定\n\n'+a.map(i=>`${md(i.d)}${i.kind==='hard'?'まで':''}\n${i.name}${i.o.w?'　担当：'+i.o.w:''}\n${i.o.b?i.o.b+'\n':''}${i.o.c?'確認：'+i.o.c+'\n':''}`).join('\n'):''}
-function message(){const o=cur.filter(i=>!M[i.id]?.done);return '出産後の申請リスト（'+S.pref+S.city+'）\n'+(S.born==='no'?'出産予定日から計算した仮の日付です。\n':'')+'\n'+o.map(i=>`${i.d?ymd(i.d)+(i.kind==='hard'?'まで':' 目安'):'日付は公式で確認'}\n${i.name}［${i.by}］${M[i.id]?.who?'　担当：'+M[i.id].who:''}\n${i.pre.length?'先に済ませる：'+i.pre.map(k=>cur.find(o=>o.id===k).name).join('、')+'\n':''}必要なもの：${i.need.join('、')}\n${i.last?'遅くとも：'+ymd(i.last)+(i.ap?'ごろ':'')+'まで\n':''}`).join('\n')+'\n期限と必要なものは、市区町村や勤め先にも確認してください。'}
+function message(){const o=cur.filter(i=>!M[i.id]?.done);return '出産後の申請リスト（'+S.pref+S.city+'）\n'+(S.born==='no'?'出産予定日から計算した仮の日付です。\n':'')+'\n'+o.map(i=>`${i.d?ymd(i.d)+(i.kind==='hard'?'まで':' 目安'):'日付は公式で確認'}\n${i.name}［${i.by}］${M[i.id]?.who?'　担当：'+M[i.id].who:''}\n${i.pre.length?'先に済ませる：'+i.pre.map(k=>cur.find(o=>o.id===k).name).join('、')+'\n':''}必要なもの：${i.need.join('、')}\n${i.last?'遅くとも：'+ymd(i.last)+(i.ap?'ごろ':'')+'まで\n':''}`).join('\n')+(cos.length?'\n会社がやってくれること：'+cos.map(i=>i.name).join('、')+'\n':'')+'\n期限と必要なものは、市区町村や勤め先にも確認してください。'}
 const day2=i=>`${i.d.getMonth()+1}/${i.d.getDate()}${i.kind==='hard'?'まで':'ごろ'}`;
 const TAB=['shinsei','otayori','ikukyu','kyouyuu'],tab=()=>{const h=location.hash.slice(1);return TAB.includes(h)?h:'shinsei'};
 function show(){const w=!!at||!ready(),t=tab();$('wiz').hidden=!w;for(const k of['done','res'])$(k).hidden=w;$('lead').hidden=!w;$('cal').hidden=w&&t==='shinsei'}
-function draw(jump){show();leave();odraw();if(solo()&&filt!=='mama')filt='all';if(!ready()){cur=[];month();$('text').value=omessage()||'申請の質問に答えるか、お便りの予定を入れると、ここに文ができます。';mklink();return}cur=items(base());marks();const o=cur.filter(i=>i.d&&!M[i.id]?.done),n=o.find(i=>diff(i.d,now())>=0&&i.pre.every(k=>M[k]?.done||!cur.find(x=>x.id===k))),p=o.filter(i=>diff(i.d,now())<0).length;
+function draw(jump){show();leave();odraw();if(solo()&&filt!=='mama')filt='all';if(!ready()){cur=[];cos=[];month();$('text').value=omessage()||'申請の質問に答えるか、お便りの予定を入れると、ここに文ができます。';mklink();return}cur=items(base());marks();cos=cur.filter(i=>i.co);cur=cur.filter(i=>!i.co);colist();const o=cur.filter(i=>i.d&&!M[i.id]?.done),n=o.find(i=>diff(i.d,now())>=0&&i.pre.every(k=>M[k]?.done||!cur.find(x=>x.id===k))),p=o.filter(i=>diff(i.d,now())<0).length;
  $('sum').textContent=n?`次は${md(n.d)}の「${n.name}」`:o.length?'期限を過ぎた手続きがあります':'日付のある手続きは全部済みました';
  const late=o.find(i=>diff(i.d,now())<0&&i.pre.every(k=>M[k]?.done||!cur.find(x=>x.id===k)));if(p&&late)$('sum').textContent=`まず「${late.name}」。期限や目安を過ぎたものが${p}件あります`;
  if(jump||!view){const nx=all().find(i=>!i.done&&diff(i.d,now())>=0),v=nx?nx.d:n?n.d:D(base().birth);view=new Date(v.getFullYear(),v.getMonth(),1)}
@@ -495,10 +503,10 @@ function draw(jump){show();leave();odraw();if(solo()&&filt!=='mama')filt='all';i
  $('list').innerHTML=todo(cur.filter(i=>filt==='all'||owner(i)===filt))||'<p>この条件の手続きはありません。</p>';const anys=cur.filter(i=>owner(i)==='any'&&!M[i.id]?.done).length;$('f-papa').hidden=$('f-any').hidden=solo();$('f-any').textContent=`まだ決めていない（${anys}）`;$('anyn').textContent=anys&&filt!=='all'?(filt==='any'?'「やる人」を選ぶと、ママかパパの一覧に移ります。':`どちらがやってもよい手続きが、ほかに${anys}件あります。「まだ決めていない」で、やる人を選べます。`):'';for(const k of['all','mama','papa','any'])$('f-'+k).setAttribute('aria-pressed',filt===k);prefbox();
  if(fid&&/^[kwb]-/.test(fid)&&$(fid)){if(val!==null)$(fid).value=val;$(fid).focus({preventScroll:true})}
  $('prov').hidden=S.born!=='no';if(S.born==='no'&&D(S.due))$('provd').textContent='出産予定日の'+ymd(D(S.due));
- $('flow').innerHTML=cur.filter(i=>['mae','pmoushi','shirase','koyom','koyop','rishom','rishop','kimeru','okuru','todoke','shomei','bangou','kokuho','fuyou','iryou'].includes(i.id)).map(i=>`<li><button type="button" data-go="${i.id}" class="${M[i.id]?.done?'ok':''}"><span>${esc(i.id==='todoke'?'出生届（マイナンバーカードも一緒に申請）':i.name)}${M[i.id]?.done?'':' '+pv(i)}</span><b class="${M[i.id]?.done?'':'ct '+col(i)}">${M[i.id]?.done?'✓':day2(i)}</b></button></li>`).join('');
+ $('flow').innerHTML=cur.filter(i=>['mae','pmoushi','shirase','shirase2','koyom','koyop','rishom','rishop','kimeru','okuru','todoke','shomei','bangou','kokuho','fuyou','iryou'].includes(i.id)).map(i=>`<li><button type="button" data-go="${i.id}" class="${M[i.id]?.done?'ok':''}"><span>${esc(i.id==='todoke'?'出生届（マイナンバーカードも一緒に申請）':i.name)}${M[i.id]?.done?'':' '+pv(i)}</span><b class="${M[i.id]?.done?'':'ct '+col(i)}">${M[i.id]?.done?'✓':day2(i)}</b></button></li>`).join('');
  const sp=away(S);$('split').hidden=!sp;if(sp){const li=k=>cur.filter(i=>i.at===k).map(i=>`<li>${esc(i.name)}${M[i.id]?.done?' ✓':`　<b class="ct ${col(i)}">${day2(i)}</b>`}</li>`).join('');
   $('split').innerHTML=`<h3>里帰り中の分担</h3><div class="two" style="gap:4px 28px"><div><b>自宅側か、${esc(S.city||'自宅のある市区町村')}で</b><ul>${li('home')}</ul></div><div><b>里帰り先で</b><ul>${li('sato')}</ul></div></div><p class="note">${jmove(S)?`産後ケアは、ママの住民票がある${esc(S.scity||'里帰り先')}の制度を使います。`:'産後ケアも、住民票のある市区町村の制度です。県外では使えない所もあるので、使いたいときは里帰りの前に確かめてください。'}</p>`}
- $('rows').innerHTML=steps(S).filter(x=>!(x.k==='born'&&S.born==='yes')).map(x=>`<div><dt>${x.l}</dt><dd>${esc(said(x))}</dd><button type="button" data-ed="${x.k}" aria-label="${x.l}を変える">変える</button></div>`).join('')+(S.born==='yes'&&!D(S.due)?'<div><dt>出産予定日</dt><dd>入れなくても大丈夫です</dd><button type="button" data-ed="due" aria-label="出産予定日を入れる">入れる</button></div>':'');
+ $('rows').innerHTML=steps(S).filter(x=>!(x.k==='born'&&S.born==='yes')).map(x=>`<div><dt>${x.l}</dt><dd>${esc(said(x))}</dd><button type="button" data-ed="${x.k}" aria-label="${x.l}を変える">変える</button></div>`).join('')+(jmove(S)?`<div><dt>赤ちゃんの住民票</dt><dd>${esc(S.jumin==='mama'?(S.city||'自宅のある市区町村')+'（自宅のほう）':(S.scity||'里帰り先')+'（ママと同じ）')}</dd><button type="button" id="bj" aria-label="赤ちゃんの住民票を${S.jumin==='mama'?'ママと同じ里帰り先':'自宅のほう'}に変える">${S.jumin==='mama'?'ママと同じにする':'自宅のほうにする'}</button></div>`:'')+(S.born==='yes'&&!D(S.due)?'<div><dt>出産予定日</dt><dd>入れなくても大丈夫です</dd><button type="button" data-ed="due" aria-label="出産予定日を入れる">入れる</button></div>':'');
  $('text').value=message()+(omessage()?'\n\n'+omessage():'');month();mklink()}
 const said=x=>x.t==='pick'?(x.lb||LB[x.k])[S[x.k]]:x.t==='date'?(D(S[x.k])?ymd(D(S[x.k])):'入力なし'):x.t==='place'?S[x.k]+' '+(S[x.c]||''):(x.o.filter(k=>S.c[k]).map(k=>CL[k]).join('、')||'なし')+(x.k==='leave'&&S.c.pleave&&D(S.pstart)?`（パパは${ymd(D(S.pstart))}から）`:'');
 // 質問の画面
@@ -511,7 +519,7 @@ const seen0=e=>{const y=e.getBoundingClientRect().top;if(y<0||y>innerHeight*.65)
 function ask(focus){if(!edit&&!Object.keys(ch).length&&S.kid&&S.c.twins!==undefined)edit=true; // 前の版で答え終えた人には、増えた質問だけ聞く
  const a=cc(),L=steps(a);let n=L.findIndex(x=>x.k===at);if(n<0){n=Math.max(0,L.findIndex(x=>!x.ok));at=L[n].k}const x=L[n];show();
  if(x.k==='leave'&&x.o.includes('mleave')&&a.c.mleave===undefined){ch.c={...ch.c,mleave:true};a.c.mleave=true;keep()}
- let b='';if(x.t==='pick')b=`<div class="ch">${(x.o||SEL[x.k]).map(v=>`<button type="button" data-v="${v}" aria-pressed="${(a[x.k]||x.def)===v}">${OP[x.k]?.[v]?pic(OP[x.k][v]):''}<span>${esc((x.lb||LB[x.k])[v])}${LH[x.k]?.[v]?`<small>${LH[x.k][v]}</small>`:''}</span></button>`).join('')}</div>`;
+ let b='';if(x.t==='pick')b=`<div class="ch">${(x.o||SEL[x.k]).map(v=>`<button type="button" data-v="${v}" aria-pressed="${(a[x.k]||x.def)===v||v==='both'&&a[x.k]==='mama'}">${OP[x.k]?.[v]?pic(OP[x.k][v]):''}<span>${esc((x.lb||LB[x.k])[v])}${LH[x.k]?.[v]?`<small>${LH[x.k][v]}</small>`:''}</span></button>`).join('')}</div>`;
  if(x.t==='date')b=ymdsel(a[x.k],x.k==='birth'?-5:x.opt?-5:0,1);
  if(x.t==='place')b=`<div class="fl"><label class="f">都道府県<select id="pref"><option value="">選んでください</option>${P.map(r=>`<option${r[0]===a[x.k]?' selected':''}>${r[0]}</option>`).join('')}</select></label><label class="f">市区町村（なくても進めます）<select id="city">${cityop(a[x.k],a[x.c])}</select></label></div>`;
  if(x.t==='many')b=`<div class="ch">${x.o.map(v=>`<button type="button" class="tg" data-c="${v}" aria-pressed="${!!a.c[v]}">${CL[v]}</button>`).join('')}</div>${x.k==='leave'&&a.c.pleave&&a.papa==='emp'?`<b>パパの育休はいつからですか？</b><p class="note">決まっていなければ、空欄のままで大丈夫です。</p>${ymdsel(a.pstart,-1,2)}`:''}`;
@@ -541,13 +549,14 @@ $('wiz').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(x.def)ch[x.k]=a[x.k]||x.def;
  if(x.t==='many'){ch.c={...ch.c};x.o.forEach(k=>ch.c[k]=!!a.c[k])}
  go(x.k)});
-$('rows').addEventListener('click',e=>{const k=e.target.dataset.ed;if(k)start(k==='birth'?'born':k)});
+$('rows').addEventListener('click',e=>{if(e.target.id==='bj'){S.jumin=S.jumin==='mama'?'both':'mama';saveS();draw();$('bj').focus({preventScroll:true});return}const k=e.target.dataset.ed;if(k)start(k==='birth'?'born':k)});
 $('bornbtn').onclick=()=>start('birth',{born:'yes'});
 $('flow').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.go;if(!k)return;if(!$('i-'+k)){filt='all';draw()}op.add(k);$('i-'+k).querySelector('details').open=true;$('i-'+k).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 for(const k of['all','mama','papa','any'])$('f-'+k).onclick=()=>{filt=k;draw()};
 $('list').addEventListener('change',e=>{const k=e.target.dataset.k,w=e.target.dataset.w,id=k||w;if(!id)return;M[id]={...plain(M[id]),t:Date.now()};if(k)M[id].done=e.target.checked;else M[id].who=e.target.value.trim().slice(0,12);
  saveM(id);draw();if(k&&e.target.checked)yay(cur.find(i=>i.id===k)?.name||'',cur.filter(i=>!M[i.id]?.done).length,cur.length)});
 $('list').addEventListener('click',e=>{const{own:k,to}=e.target.dataset;if(!k)return;M[k]={...plain(M[k]),who:M[k]?.who===to?'':to,t:Date.now()};saveM(k);draw()});
+$('colist').addEventListener('toggle',e=>{const k=e.target.dataset.o;if(k)op[e.target.open?'add':'delete'](k)},true);
 $('list').addEventListener('toggle',e=>{const k=e.target.dataset.o;if(k)op[e.target.open?'add':'delete'](k)},true);
 $('prev').onclick=()=>{view=mon(view,-1);month()};$('next').onclick=()=>{view=mon(view,1);month()};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('text').value);$('msg').textContent='コピーしました。LINEやメールに貼って送れます。'}catch{$('text').focus();$('text').select();$('msg').textContent='自動でコピーできませんでした。選択された文を手でコピーしてください。'}};
