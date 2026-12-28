@@ -542,9 +542,10 @@ const b64=u=>{let s='';for(const c of u)s+=String.fromCharCode(c);return btoa(s)
 const thru=async(u,T,max=1e6)=>{const rd=new Blob([u]).stream().pipeThrough(T).getReader(),a=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;n+=value.length;if(n>max)throw 0;a.push(value)}return new Uint8Array(await new Blob(a).arrayBuffer())};
 const pack=async o=>{const u=new TextEncoder().encode(JSON.stringify(o));try{return'z'+b64(await thru(u,new CompressionStream('deflate-raw')))}catch{return'j'+b64(u)}};
 const unpack=async h=>{if(h.length>2e5)throw 0;const u=unb(h.slice(1));return plain(JSON.parse(new TextDecoder().decode(h[0]==='z'?await thru(u,new DecompressionStream('deflate-raw')):u)))};
+const NEWURL='https://kosodate-note.github.io/',OLD=location.hostname==='jun-maes06.github.io';
 let linkn=0;async function mklink(){if(cl?.use)return;const n=++linkn,a={};for(const k in O)if(diff(D(O[k].d),now())>-60)a[k]=O[k];const h=await pack({v:1,st,S:ready()?S:{},M,O:a});if(n!==linkn)return;
  // LINEの中の画面で開くと保存先が別になるため、いつものブラウザで開く指定を付ける
- $('link').value=(location.protocol==='file:'?location.href.split(/[?#]/)[0]:location.origin+location.pathname)+'?openExternalBrowser=1#s='+h}
+ $('link').value=(OLD?NEWURL:location.protocol==='file:'?location.href.split(/[?#]/)[0]:location.origin+location.pathname)+'?openExternalBrowser=1#s='+h}
 const has=()=>ready()||Object.keys(O).length>0;
 $('lcopy').onclick=async()=>{if(!has()){$('lmsg').textContent='先に、申請の質問に答えるか、お便りの予定を入れてください。';return}try{await navigator.clipboard.writeText($('link').value);$('lmsg').textContent='コピーしました。家族だけに送ってください。'}catch{$('link').focus();$('link').select();$('lmsg').textContent='選択されたリンクを、手でコピーしてください。'}};
 $('send').onclick=async()=>{if(!has()||!navigator.share)return $('lcopy').onclick();try{await navigator.share({title:'子育てノート',url:$('link').value});$('lmsg').textContent='相手がリンクを開いて「合わせる」を押すと、そろいます。'}catch(e){if(e?.name!=='AbortError')$('lcopy').onclick()}};
@@ -562,13 +563,17 @@ async function incoming(h){const b=$('inbox');b.hidden=false;try{inq=await unpac
  const r=merge(inq),s=clean(inq.S),L=[];
  if(r.s==='take')L.push(`申請の入力（${esc(s.pref+(s.city||''))}、${s.born==='no'?'出産予定日 '+ymd(D(s.due)):'生年月日 '+ymd(D(s.birth))}）${ready()?'：届いたほうが新しいので、置きかえます':''}`);
  if(r.s==='keep')L.push('申請の入力：この端末のほうが新しいので、変えません');if(r.m)L.push(`済んだ印と担当：${r.m}件`);if(r.o)L.push(`お便りの予定：${r.o}件`);
- const ch2=r.s==='take'||r.m||r.o;b.innerHTML=`<h2>家族から届きました</h2>${L.length?`<ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${ch2?'<p>この端末の内容と合わせますか？</p><div class="bar"><button type="button" class="main" data-j="y">合わせる</button><button type="button" data-j="n">やめる</button></div>':'<p>新しく変わるものはありません。</p>'}`;b.scrollIntoView({block:'center'})}
+ const ch2=r.s==='take'||r.m||r.o;b.innerHTML=`<h2>${/[?&]from=old\b/.test(location.search)?'前のページの内容です':'家族から届きました'}</h2>${L.length?`<ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${ch2?'<p>この端末の内容と合わせますか？</p><div class="bar"><button type="button" class="main" data-j="y">合わせる</button><button type="button" data-j="n">やめる</button></div>':'<p>新しく変わるものはありません。</p>'}`;b.scrollIntoView({block:'center'})}
 $('inbox').addEventListener('click',e=>{const j=e.target.dataset.j;if(!j)return;if(j==='n'||!inq){$('inbox').hidden=true;inq=null;return}
  const r=merge(inq);S=r.S;st=r.st;M=r.M;O=r.O;inq=null;if(r.s==='take'){ch={};at='';edit=false}keep();draw(true);if(!ready())ask();$('lin').value='';
  $('inbox').innerHTML='<h2>合わせました</h2><p>この端末で入れた内容を相手にも届けるときは、下の「共有リンクを送る」を押してください。</p><p class="lk"><a href="#shinsei">申請を見る</a><a href="#otayori">お便りを見る</a></p>'});
+// 前のURL（jun-maes06.github.io）で開いた人を、新しいURLへ案内する。入力があるときは持っていく
+async function moved(){if(!OLD)return;if(/^#s=/.test(location.hash)||!ready()&&!Object.keys(O).length&&!Object.keys(M).length){location.replace(NEWURL+location.search+location.hash);return}
+ const b=document.createElement('section');b.className='band';b.id='moved';b.innerHTML='<div class="in"><h2>新しいURLに引っ越しました</h2><p>これからは kosodate-note.github.io を使ってください。ここで入れた内容は、下のボタンで持っていけます。開いた先で「合わせる」を押すと終わりです。</p><div class="bar"><button type="button" class="main">内容を持って新しいページへ</button></div></div>';
+ document.body.prepend(b);b.querySelector('button').onclick=async()=>{location.href=NEWURL+'?openExternalBrowser=1&from=old#s='+await pack({v:1,st,S:ready()?S:{},M,O})}}
 const route=()=>{if(/^#s=/.test(location.hash)){const h=location.hash.slice(3);history.replaceState(null,'',location.pathname+location.search+'#kyouyuu');incoming(h)}
  const t=tab();for(const [k,v] of[['shinsei','v-shinsei'],['otayori','v-otayori'],['ikukyu','v-ikukyu'],['kyouyuu','v-share']])$(v).hidden=k!==t;(t==='otayori'?$('cal2'):$('cal1')).append($('cal'));show();document.querySelectorAll('.tabs a').forEach(a=>a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};addEventListener('hashchange',route);
-if(ready()){at='';ch={}}if(cl?.use){$('bylink').hidden=true;$('live').hidden=false}else $('rem').hidden=false;draw(true);if(!ready())ask();route();
+if(ready()){at='';ch={}}if(cl?.use){$('bylink').hidden=true;$('live').hidden=false}else $('rem').hidden=false;draw(true);if(!ready())ask();moved();route();
 if(cl?.use){cl.use('downloads').then(d=>{if(d)$('rem').hidden=false}).catch(()=>{});
  let seen=null;const up=()=>{if(shared&&seen){Object.keys(O).filter(k=>!seen.has(k)).forEach(saveO);seen=new Set(Object.keys(O))}};
  cl.use('db').then(db=>{if(!db)return;
